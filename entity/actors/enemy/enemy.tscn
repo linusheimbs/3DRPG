@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bt1k2l12t64ly"]
+
+[ext_resource type="Script" uid="uid://c7qo40wbw20ai" path="res://entity/actors/enemy/enemy.gd" id="1_22ecd"]
+[ext_resource type="Script" uid="uid://bjanmye07a3u0" path="res://entity/components/movement/enemy_movement_module.gd" id="1_yb0a1"]
+[ext_resource type="PackedScene" uid="uid://d24xbrw6ebsdx" path="res://entity/components/combat/health/health_component.tscn" id="3_d1trs"]
+[ext_resource type="PackedScene" uid="uid://ctia3eeeeu7eu" path="res://entity/components/combat/hit_box/hit_box_component.tscn" id="4_bifvn"]
+[ext_resource type="Script" uid="uid://qnieyfg2j4gi" path="res://entity/components/state_machine/state_machine.gd" id="5_bifvn"]
+
+[node name="Enemy" type="CharacterBody3D" unique_id=1673242433 node_paths=PackedStringArray("state_machine", "detection_area", "movement_module", "health_component", "hit_box")]
+collision_layer = 17
+collision_mask = 145
+script = ExtResource("1_22ecd")
+state_machine = NodePath("StateMachine")
+detection_area = NodePath("DetectionArea3D")
+movement_module = NodePath("Modules/Movement")
+health_component = NodePath("Components/HealthComponent")
+hit_box = NodePath("HitBoxComponent")
+
+[node name="Modules" type="Node" parent="." unique_id=1416331079]
+
+[node name="Movement" type="Node" parent="Modules" unique_id=891398728 node_paths=PackedStringArray("nav_agent")]
+script = ExtResource("1_yb0a1")
+nav_agent = NodePath("../../NavigationAgent3D")
+
+[node name="Components" type="Node" parent="." unique_id=2086274199]
+
+[node name="HealthComponent" parent="Components" unique_id=612672146 instance=ExtResource("3_d1trs")]
+
+[node name="HitBoxComponent" parent="." unique_id=925926259 instance=ExtResource("4_bifvn")]
+collision_layer = 17
+collision_mask = 17
+team_id = 1
+
+[node name="DetectionArea3D" type="Area3D" parent="." unique_id=2136025706]
+unique_name_in_owner = true
+collision_layer = 8
+collision_mask = 8
+
+[node name="StateMachine" type="Node" parent="." unique_id=355585845]
+script = ExtResource("5_bifvn")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=874108621]

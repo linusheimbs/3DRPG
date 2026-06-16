@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://braq8f5bvjuhn"]
+
+[ext_resource type="Script" uid="uid://cjtukvrrvqfwc" path="res://entity/actors/player/player.gd" id="2_lv5bd"]
+[ext_resource type="Script" uid="uid://13aqqpn4a4e7" path="res://entity/actors/player/head.gd" id="3_mg81p"]
+[ext_resource type="Script" uid="uid://bw84npkwwuhl6" path="res://entity/components/movement/player_movement_module.gd" id="3_ydjxm"]
+[ext_resource type="Script" uid="uid://64jp0tbd5q7e" path="res://entity/actors/player/right_hand.gd" id="4_8fx6n"]
+[ext_resource type="Script" uid="uid://cehcgyt7rm0qj" path="res://entity/actors/player/interaction.gd" id="4_f218g"]
+[ext_resource type="Script" uid="uid://dv3iinp7f13ib" path="res://entity/components/jumping/player_jumping_module.gd" id="4_ydjxm"]
+[ext_resource type="PackedScene" uid="uid://d24xbrw6ebsdx" path="res://entity/components/combat/health/health_component.tscn" id="5_s6fi7"]
+[ext_resource type="PackedScene" uid="uid://ctia3eeeeu7eu" path="res://entity/components/combat/hit_box/hit_box_component.tscn" id="6_s6fi7"]
+[ext_resource type="Script" uid="uid://djelteqg2sls5" path="res://inventory/inventory_component.gd" id="10_1bda7"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mg81p"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ydjxm"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ftwhp"]
+
+[node name="Player" type="CharacterBody3D" unique_id=749984630 node_paths=PackedStringArray("movement_module", "jumping_module", "health_component", "hit_box", "inventory") groups=["Player"]]
+collision_layer = 9
+collision_mask = 155
+script = ExtResource("2_lv5bd")
+movement_module = NodePath("Modules/Movement")
+jumping_module = NodePath("Modules/Jumping")
+health_component = NodePath("Components/HealthComponent")
+hit_box = NodePath("HitBoxComponent")
+inventory = NodePath("Inventory")
+
+[node name="Head" type="Node3D" parent="." unique_id=227894485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+script = ExtResource("3_mg81p")
+metadata/_edit_lock_ = true
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=140809681]
+metadata/_edit_lock_ = true
+
+[node name="Interaction" type="RayCast3D" parent="Head" unique_id=882822642]
+target_position = Vector3(0, 0, -2.5)
+collision_mask = 4
+collide_with_areas = true
+debug_shape_custom_color = Color(0, 0, 0, 0.078431375)
+debug_shape_thickness = 1
+script = ExtResource("4_f218g")
+metadata/_edit_lock_ = true
+
+[node name="RightHand" type="Node3D" parent="Head" unique_id=1755133171 node_paths=PackedStringArray("hitbox", "user")]
+transform = Transform3D(0.9396926, 0, -0.34202012, 0, 1, 0, 0.34202012, 0, 0.9396926, 0.5, -0.75, -1)
+script = ExtResource("4_8fx6n")
+hitbox = NodePath("../../HitBoxComponent")
+user = NodePath("../..")
+
+[node name="Modules" type="Node" parent="." unique_id=113881875]
+
+[node name="Movement" type="Node" parent="Modules" unique_id=1461936846]
+script = ExtResource("3_ydjxm")
+
+[node name="Jumping" type="Node" parent="Modules" unique_id=925262933]
+script = ExtResource("4_ydjxm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=265581783]
+shape = SubResource("CapsuleShape3D_mg81p")
+metadata/_edit_lock_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1504532998]
+mesh = SubResource("CapsuleMesh_ydjxm")
+metadata/_edit_lock_ = true
+
+[node name="Components" type="Node" parent="." unique_id=1079457315]
+
+[node name="HealthComponent" parent="Components" unique_id=617823171 instance=ExtResource("5_s6fi7")]
+
+[node name="HitBoxComponent" parent="." unique_id=1193101411 instance=ExtResource("6_s6fi7")]
+collision_layer = 9
+collision_mask = 9
+team_id = 0
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitBoxComponent" unique_id=263980130]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_ftwhp")
+debug_color = Color(0, 1, 0, 0.41960785)
+metadata/_edit_lock_ = true
+
+[node name="Inventory" type="Node" parent="." unique_id=824863268]
+script = ExtResource("10_1bda7")
+
+[connection signal="death" from="Components/HealthComponent" to="." method="on_death"]

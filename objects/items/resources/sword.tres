@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://u3squub5g8bp"]
+
+[ext_resource type="Script" uid="uid://bq3tesnjs6ddo" path="res://inventory/item_data.gd" id="1_0xh7j"]
+[ext_resource type="Texture2D" uid="uid://cx8bnmpie30ho" path="res://icon.svg" id="2_8k0y6"]
+[ext_resource type="PackedScene" uid="uid://bml5sutji7twj" path="res://assets/items/weapons/sword.glb" id="2_nbsfw"]
+
+[resource]
+script = ExtResource("1_0xh7j")
+display_name = "Sword"
+icon = ExtResource("2_8k0y6")
+value = 100
+item_model = ExtResource("2_nbsfw")
+metadata/_custom_type_script = "uid://bq3tesnjs6ddo"

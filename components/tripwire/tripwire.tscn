@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://cf2knvkmbs3d4"]
+
+[ext_resource type="Script" uid="uid://bigyi2rg7f3ht" path="res://components/tripwire/tripwire.gd" id="1_rslbf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_od30e"]
+size = Vector3(4, 2, 4)
+
+[node name="Tripwire" type="Area3D"]
+collision_layer = 4
+collision_mask = 8
+monitorable = false
+script = ExtResource("1_rslbf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_od30e")
+debug_color = Color(0.68235296, 0.29803923, 1, 0.5882353)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="triggered" from="." to="." method="_on_triggered"]

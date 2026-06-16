@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bs7qi057356h0"]
+
+[ext_resource type="Script" uid="uid://csr7uoaoj7kuy" path="res://entity/components/combat/attack/attack_component.gd" id="1_xr70h"]
+[ext_resource type="Script" uid="uid://do371cxw0xsuj" path="res://entity/components/combat/DamageData.gd" id="2_qsngp"]
+
+[sub_resource type="Resource" id="Resource_1it0c"]
+script = ExtResource("2_qsngp")
+metadata/_custom_type_script = "uid://do371cxw0xsuj"
+
+[node name="AttackComponent" type="Area3D" unique_id=1052631440]
+collision_layer = 25
+collision_mask = 25
+script = ExtResource("1_xr70h")
+base_damage_data = SubResource("Resource_1it0c")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://cny4j5fy8wjbu"]
+
+[ext_resource type="Script" uid="uid://dvmpkm1in3rko" path="res://objects/items/weapons/weapon.gd" id="1_0jcdg"]
+[ext_resource type="PackedScene" uid="uid://bs7qi057356h0" path="res://entity/components/combat/attack/attack_component.tscn" id="2_042h2"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_fm6tc"]
+height = 1.4609375
+radius = 0.063964844
+
+[sub_resource type="Animation" id="Animation_042h2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AttackComponent:monitoring")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AttackComponent:monitorable")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_rlux1"]
+resource_name = "primary_use"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.09999998, 0.2, 0.3, 0.39999998, 0.5, 0.59999996, 0.7, 0.79999995, 0.9959612),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.1, 0.5, 0), Vector3(0.2, 0.2, 0), Vector3(0.3, 0.1, 0), Vector3(0.2, 0, 0), Vector3(0, 0, 0), Vector3(-0.2, 0, 0), Vector3(-0.4, 0, 0), Vector3(-0.6, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.2, 0.3, 0.39999998, 0.5, 0.59999996, 0.7, 0.79596114, 0.9959612),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.17453292, 0, -0.08726646), Vector3(0, -0.17453292, -0.17453292), Vector3(-0.34906584, -0.34906584, -0.34906584), Vector3(-1.0471976, -0.5235988, -0.5235988), Vector3(-1.3962634, -0.34906584, -0.34906584), Vector3(-1.5707964, 0, 0), Vector3(-1.3962634, 0.34906584, 0.5235988), Vector3(-1.0471976, 0.5235988, 0.6981317), Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AttackComponent:monitoring")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.89596117),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AttackComponent:monitorable")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.89596117),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_b2ee4"]
+_data = {
+&"RESET": SubResource("Animation_042h2"),
+&"primary_use": SubResource("Animation_rlux1")
+}
+
+[node name="Weapon" type="Node3D" unique_id=91017088 node_paths=PackedStringArray("attack_component", "animation_player")]
+script = ExtResource("1_0jcdg")
+attack_component = NodePath("AttackComponent")
+animation_player = NodePath("AnimationPlayer")
+
+[node name="AttackComponent" parent="." unique_id=1052631440 instance=ExtResource("2_042h2")]
+unique_name_in_owner = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AttackComponent" unique_id=81568137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0399985, 0)
+shape = SubResource("CylinderShape3D_fm6tc")
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=789735287]
+libraries/ = SubResource("AnimationLibrary_b2ee4")

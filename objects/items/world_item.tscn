@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://jg233kh1mp8a"]
+
+[ext_resource type="Script" uid="uid://chcfltiejb12v" path="res://objects/items/world_item.gd" id="1_kj247"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_02rmy"]
+
+[node name="WorldItem" type="Area3D" unique_id=169276462]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_kj247")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1434541007]
+shape = SubResource("BoxShape3D_02rmy")

@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://ct403c24wnwkx"]
+
+[ext_resource type="Script" uid="uid://1p6l4jfk5sai" path="res://interface/player_hud/player_hud.gd" id="1_m6bg1"]
+[ext_resource type="Script" uid="uid://cwbk8fm757syi" path="res://interface/player_hud/crosshair.gd" id="2_qjxdm"]
+
+[sub_resource type="Gradient" id="Gradient_m6bg1"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qjxdm"]
+gradient = SubResource("Gradient_m6bg1")
+width = 512
+fill = 2
+fill_from = Vector2(0.490099, 0.5049505)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_qjxdm"]
+offsets = PackedFloat32Array(0.39855072, 1)
+colors = PackedColorArray(0, 0, 0, 0.19607843, 1, 1, 1, 0.19607843)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_tgnlt"]
+frequency = 0.0229
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_82pmy"]
+height = 64
+noise = SubResource("FastNoiseLite_tgnlt")
+color_ramp = SubResource("Gradient_qjxdm")
+
+[sub_resource type="Gradient" id="Gradient_myr1d"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.40392157, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_a41e5"]
+gradient = SubResource("Gradient_myr1d")
+width = 512
+fill_from = Vector2(0, 0.5049505)
+fill_to = Vector2(1, 0.37623763)
+
+[node name="PlayerHUD" type="CanvasLayer" unique_id=1541191734]
+script = ExtResource("1_m6bg1")
+
+[node name="Control" type="Control" parent="." unique_id=730169257]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true
+
+[node name="ProgressBar" type="TextureProgressBar" parent="Control" unique_id=558553131]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -128.0
+offset_top = 10.0
+offset_right = 128.0
+offset_bottom = 74.0
+grow_horizontal = 2
+value = 100.0
+rounded = true
+texture_under = SubResource("GradientTexture2D_qjxdm")
+texture_over = SubResource("NoiseTexture2D_82pmy")
+texture_progress = SubResource("GradientTexture2D_a41e5")
+
+[node name="Crosshair" type="Control" parent="Control" unique_id=1563972061]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_qjxdm")

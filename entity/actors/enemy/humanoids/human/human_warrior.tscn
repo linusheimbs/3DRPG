@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://btlu8sh4webk2"]
+
+[ext_resource type="PackedScene" uid="uid://c3y3547bw8v0u" path="res://entity/actors/enemy/humanoids/humanoid_enemy.tscn" id="1_wfetq"]
+[ext_resource type="Script" uid="uid://bcb8qj7pi2dnq" path="res://entity/components/state_machine/enemy_states/enemy_idle_state.gd" id="2_h1y8h"]
+[ext_resource type="Script" uid="uid://uupapikmm6mc" path="res://entity/components/state_machine/enemy_states/enemy_wander_state.gd" id="3_t7t1x"]
+[ext_resource type="Script" uid="uid://b8trpo17vbss7" path="res://entity/components/state_machine/enemy_states/enemy_chase_state.gd" id="4_upqnb"]
+[ext_resource type="Script" uid="uid://bmcsftv5mtewf" path="res://entity/components/state_machine/enemy_states/enemy_attack_state.gd" id="5_wfi5u"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_fc0qt"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_t0ptk"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_iwjfe"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_d1trs"]
+radius = 25.0
+
+[node name="HumanWarrior" unique_id=1673242433 instance=ExtResource("1_wfetq")]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." index="0" unique_id=1001032887]
+mesh = SubResource("CapsuleMesh_fc0qt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1" unique_id=1853730064]
+shape = SubResource("CapsuleShape3D_t0ptk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitBoxComponent" parent_id_path=PackedInt32Array(925926259) index="0" unique_id=917511430]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_iwjfe")
+debug_color = Color(0, 1, 0, 0.41960785)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionArea3D" parent_id_path=PackedInt32Array(2136025706) index="0" unique_id=417331748]
+shape = SubResource("SphereShape3D_d1trs")
+debug_color = Color(0.39215687, 0.39215687, 0.39215687, 0.19607843)
+
+[node name="Idle" type="Node" parent="StateMachine" parent_id_path=PackedInt32Array(355585845) index="0" unique_id=271950823 node_paths=PackedStringArray("wander_state", "chase_state")]
+script = ExtResource("2_h1y8h")
+wander_state = NodePath("../Wander")
+chase_state = NodePath("../Chase")
+
+[node name="Wander" type="Node" parent="StateMachine" parent_id_path=PackedInt32Array(355585845) index="1" unique_id=646432706 node_paths=PackedStringArray("idle_state", "chase_state")]
+script = ExtResource("3_t7t1x")
+idle_state = NodePath("../Idle")
+chase_state = NodePath("../Chase")
+
+[node name="Chase" type="Node" parent="StateMachine" parent_id_path=PackedInt32Array(355585845) index="2" unique_id=268520998 node_paths=PackedStringArray("idle_state")]
+script = ExtResource("4_upqnb")
+idle_state = NodePath("../Idle")
+
+[node name="Attack" type="Node" parent="StateMachine" parent_id_path=PackedInt32Array(355585845) index="3" unique_id=1738236392 node_paths=PackedStringArray("chase_state")]
+script = ExtResource("5_wfi5u")
+chase_state = NodePath(".")
