@@ -10,7 +10,7 @@ var current_item: Item = null
 var current_model: Node3D = null
 
 func _ready() -> void:
-	user.inventory.item_added.connect(equip_slot)
+	user.inventory.slot_changed.connect(equip_slot)
 
 func _physics_process(_delta: float) -> void:
 	if current_item == null:

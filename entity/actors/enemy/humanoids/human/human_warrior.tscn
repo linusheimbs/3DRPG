@@ -5,6 +5,9 @@
 [ext_resource type="Script" uid="uid://uupapikmm6mc" path="res://entity/components/state_machine/enemy_states/enemy_wander_state.gd" id="3_t7t1x"]
 [ext_resource type="Script" uid="uid://b8trpo17vbss7" path="res://entity/components/state_machine/enemy_states/enemy_chase_state.gd" id="4_upqnb"]
 [ext_resource type="Script" uid="uid://bmcsftv5mtewf" path="res://entity/components/state_machine/enemy_states/enemy_attack_state.gd" id="5_wfi5u"]
+[ext_resource type="Script" uid="uid://djelteqg2sls5" path="res://inventory/inventory_component.gd" id="6_t7t1x"]
+[ext_resource type="Script" uid="uid://bq3tesnjs6ddo" path="res://inventory/item_data.gd" id="7_wfi5u"]
+[ext_resource type="Resource" uid="uid://u3squub5g8bp" path="res://objects/items/resources/sword.tres" id="8_1v7bk"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_fc0qt"]
 
@@ -49,3 +52,7 @@ idle_state = NodePath("../Idle")
 [node name="Attack" type="Node" parent="StateMachine" parent_id_path=PackedInt32Array(355585845) index="3" unique_id=1738236392 node_paths=PackedStringArray("chase_state")]
 script = ExtResource("5_wfi5u")
 chase_state = NodePath(".")
+
+[node name="Inventory" type="Node" parent="." index="8" unique_id=1525960894]
+script = ExtResource("6_t7t1x")
+starting_items = Array[ExtResource("7_wfi5u")]([ExtResource("8_1v7bk")])

@@ -12,7 +12,7 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mg81p"]
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_ydjxm"]
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_8fx6n"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ftwhp"]
 
@@ -29,6 +29,7 @@ inventory = NodePath("Inventory")
 [node name="Head" type="Node3D" parent="." unique_id=227894485]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 script = ExtResource("3_mg81p")
+sensitivity = 0.08
 metadata/_edit_lock_ = true
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=140809681]
@@ -62,7 +63,7 @@ shape = SubResource("CapsuleShape3D_mg81p")
 metadata/_edit_lock_ = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1504532998]
-mesh = SubResource("CapsuleMesh_ydjxm")
+mesh = SubResource("CapsuleMesh_8fx6n")
 metadata/_edit_lock_ = true
 
 [node name="Components" type="Node" parent="." unique_id=1079457315]
